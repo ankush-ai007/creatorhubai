@@ -1,416 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CreatorHub AI</title>
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-scroll-behavior:smooth;
-}
-
-body{
-background:#070707;
-color:white;
-overflow-x:hidden;
-}
-
-/* NAVBAR */
-
-nav{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-padding:18px 8%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:rgba(0,0,0,0.7);
-backdrop-filter:blur(15px);
-z-index:1000;
-border-bottom:1px solid rgba(255,255,255,0.08);
-}
-
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
-font-size:28px;
-font-weight:bold;
-color:#ff9800;
-}
-
-.logo img{
-width:45px;
-height:45px;
-border-radius:50%;
-}
-
-nav ul{
-display:flex;
-list-style:none;
-gap:25px;
-}
-
-nav ul li a{
-color:white;
-text-decoration:none;
-transition:0.3s;
-font-size:16px;
-}
-
-nav ul li a:hover{
-color:#ff9800;
-}
-
-/* HERO */
-
-.hero{
-height:100vh;
-background:
-linear-gradient(rgba(0,0,0,0.7),
-rgba(0,0,0,0.7)),
-url('https://i.ibb.co/XZNkZmwm/file-000000006f4871f59d4cc9b83f7993a7.png');
-background-size:cover;
-background-position:center;
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:20px;
-}
-
-.hero-content{
-max-width:850px;
-}
-
-.hero h1{
-font-size:65px;
-margin-bottom:20px;
-line-height:1.1;
-}
-
-.hero h1 span{
-color:#ff9800;
-}
-
-.hero p{
-font-size:20px;
-color:#ccc;
-margin-bottom:35px;
-line-height:1.7;
-}
-
-.hero-buttons{
-display:flex;
-justify-content:center;
-gap:20px;
-flex-wrap:wrap;
-}
-
-.btn{
-padding:15px 35px;
-border:none;
-border-radius:40px;
-font-size:18px;
-cursor:pointer;
-transition:0.4s;
-text-decoration:none;
-}
-
-.btn-orange{
-background:#ff9800;
-color:white;
-}
-
-.btn-orange:hover{
-background:white;
-color:black;
-transform:translateY(-4px);
-}
-
-.btn-dark{
-background:rgba(255,255,255,0.08);
-border:1px solid rgba(255,255,255,0.1);
-color:white;
-backdrop-filter:blur(10px);
-}
-
-.btn-dark:hover{
-background:#ff9800;
-}
-
-/* TOOLS */
-
-.tools{
-padding:120px 6%;
-}
-
-.section-title{
-text-align:center;
-font-size:48px;
-margin-bottom:60px;
-}
-
-.tools-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:30px;
-}
-
-.tool-card{
-background:rgba(255,255,255,0.05);
-border:1px solid rgba(255,255,255,0.08);
-border-radius:25px;
-overflow:hidden;
-transition:0.4s;
-backdrop-filter:blur(10px);
-}
-
-.tool-card:hover{
-transform:translateY(-10px);
-box-shadow:0 0 30px rgba(255,152,0,0.3);
-}
-
-.tool-card img{
-width:100%;
-height:220px;
-object-fit:cover;
-}
-
-.tool-content{
-padding:22px;
-}
-
-.tool-content h3{
-font-size:25px;
-margin-bottom:12px;
-}
-
-.tool-content p{
-color:#bbb;
-line-height:1.6;
-margin-bottom:20px;
-}
-
-.tool-btn{
-display:inline-block;
-padding:12px 25px;
-background:#ff9800;
-color:white;
-text-decoration:none;
-border-radius:30px;
-transition:0.3s;
-}
-
-.tool-btn:hover{
-background:white;
-color:black;
-}
-
-/* PRICING */
-
-.pricing{
-padding:100px 6%;
-background:#0d0d0d;
-}
-
-.pricing-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:30px;
-}
-
-.price-card{
-background:rgba(255,255,255,0.05);
-padding:40px 25px;
-border-radius:25px;
-text-align:center;
-border:1px solid rgba(255,255,255,0.08);
-}
-
-.price-card h2{
-font-size:30px;
-margin-bottom:15px;
-}
-
-.price{
-font-size:45px;
-color:#ff9800;
-margin-bottom:20px;
-}
-
-.price-card p{
-color:#bbb;
-margin-bottom:12px;
-}
-
-/* CONTACT */
-
-.contact{
-padding:100px 6%;
-}
-
-.contact form{
-max-width:700px;
-margin:auto;
-}
-
-.contact input,
-.contact textarea{
-width:100%;
-padding:16px;
-margin-bottom:20px;
-border:none;
-border-radius:15px;
-background:#1b1b1b;
-color:white;
-font-size:16px;
-}
-
-.contact button{
-width:100%;
-padding:16px;
-border:none;
-background:#ff9800;
-color:white;
-font-size:18px;
-border-radius:15px;
-cursor:pointer;
-}
-
-/* FOOTER */
-
-footer{
-padding:30px 6%;
-text-align:center;
-background:#050505;
-border-top:1px solid rgba(255,255,255,0.08);
-}
-
-footer h2{
-color:#ff9800;
-margin-bottom:10px;
-}
-
-.socials{
-margin-top:15px;
-}
-
-.socials a{
-color:white;
-font-size:24px;
-margin:0 10px;
-transition:0.3s;
-}
-
-.socials a:hover{
-color:#ff9800;
-}
-
-/* WHATSAPP */
-
-.whatsapp{
-position:fixed;
-right:20px;
-bottom:20px;
-width:65px;
-height:65px;
-background:#25D366;
-border-radius:50%;
-display:flex;
-justify-content:center;
-align-items:center;
-font-size:34px;
-color:white;
-text-decoration:none;
-z-index:999;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:768px){
-
-.hero h1{
-font-size:42px;
-}
-
-.hero p{
-font-size:16px;
-}
-
-nav{
-padding:15px 5%;
-}
-
-nav ul{
-gap:15px;
-}
-
-.section-title{
-font-size:35px;
-}
-
-}
-
-</style>
-</head>
-
-<body>
-
 <!-- NAVBAR -->
 
 <nav>
-
-<div class="logo">
-
-<img src="https://i.ibb.co/LX1n0p5s/file-000000001d9c720c8e9856001ebfe9d3.png">
-
-CreatorHub AI
-
+<div class="logo-area">
+<img src="https://i.ibb.co/LX1n0p5s/file-000000001d9c720c8e9856001ebfe9d3.png" class="logo-img">
+<h1 class="logo-text">CreatorHub AI</h1>
 </div>
 
-<ul>
-
-<li><a href="#">Home</a></li>
-<li><a href="#tools">AI Tools</a></li>
-<li><a href="#pricing">Pricing</a></li>
-<li><a href="#contact">Contact</a></li>
-
-</ul>
-
+<div class="menu">
+<a href="#home">Home</a>
+<a href="#tools">AI Tools</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</div>
 </nav>
 
 <!-- HERO -->
 
-<section class="hero">
+<section class="hero" id="home">
+
+<div class="overlay"></div>
 
 <div class="hero-content">
 
-<h1>Create Amazing Content With <span>AI Tools</span></h1>
+<h1>Create Amazing Content With AI Tools</h1>
 
 <p>
-Generate Images, Videos, Logos, Websites, Thumbnails,
+Generate Images, Videos, Logos, Websites,
 Voiceovers and More Using Powerful Futuristic AI Tools.
 </p>
 
 <div class="hero-buttons">
 
-<a href="#tools" class="btn btn-orange">
+<a href="#tools" class="btn">
 Explore Tools
 </a>
 
-<a href="#pricing" class="btn btn-dark">
+<a href="#pricing" class="btn btn2">
 Start Free
 </a>
 
@@ -422,8 +47,346 @@ Start Free
 
 <!-- AI TOOLS -->
 
-<section class="tools" id="tools">
+<section class="tools-section" id="tools">
 
-<h2 class="section-title">Premium AI Tools</h2>
+<h2 class="section-title">
+Popular AI Tools
+</h2>
 
 <div class="tools-grid">
+
+<!-- TOOL -->
+
+<div class="tool-card">
+
+<img src="https://i.ibb.co/5hRpvzZ2/file-00000000318c71fdac9c53c24b988712.png">
+
+<h3>AI Video Generator</h3>
+
+<p>Create cinematic AI videos instantly.</p>
+
+<button>Open Tool</button>
+
+</div>
+
+<!-- TOOL -->
+
+<div class="tool-card">
+
+<img src="https://i.ibb.co/SXWtMRSm/file-00000000256071fd8a343aa57b3972de.png">
+
+<h3>AI Logo Maker</h3>
+
+<p>Generate luxury business logos instantly.</p>
+
+<button>Open Tool</button>
+
+</div>
+
+<!-- TOOL -->
+
+<div class="tool-card">
+
+<img src="https://i.ibb.co/rWY2hYv/file-000000000f8c71fdbccd33a5e2dcdc54.png">
+
+<h3>AI Website Builder</h3>
+
+<p>Create futuristic websites using AI.</p>
+
+<button>Open Tool</button>
+
+</div>
+
+<!-- TOOL -->
+
+<div class="tool-card">
+
+<img src="https://i.ibb.co/NnmmW24n/file-0000000010e071f892c23512ce26b16e.png">
+
+<h3>Thumbnail Creator</h3>
+
+<p>Create viral thumbnails with AI.</p>
+
+<button>Open Tool</button>
+
+</div>
+
+<!-- TOOL -->
+
+<div class="tool-card">
+
+<img src="https://i.ibb.co/84LT8NN8/file-00000000a1c871f895f2080ccb4146aa.png">
+
+<h3>AI Script Writer</h3>
+
+<p>Generate YouTube scripts instantly.</p>
+
+<button>Open Tool</button>
+
+</div>
+
+<!-- TOOL -->
+
+<div class="tool-card">
+
+<img src="https://i.ibb.co/M5k6YVxJ/file-00000000737c71f8af93bfa8a90b1259.png">
+
+<h3>AI Reel Generator</h3>
+
+<p>Create Instagram reels automatically.</p>
+
+<button>Open Tool</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PRICING -->
+
+<section class="pricing" id="pricing">
+
+<h2 class="section-title">Pricing Plans</h2>
+
+<div class="price-box">
+
+<h3>Starter Plan</h3>
+
+<h1>₹499/month</h1>
+
+<p>Access Basic AI Tools</p>
+
+<button>Get Started</button>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+html{
+scroll-behavior:smooth;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 5%;
+background:rgba(0,0,0,0.8);
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+
+.logo-area{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-img{
+width:50px;
+}
+
+.logo-text{
+color:#ff9800;
+font-size:32px;
+}
+
+.menu a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+font-size:18px;
+}
+
+.hero{
+height:100vh;
+background:url('https://i.ibb.co/XZNkZmwm/file-000000006f4871f59d4cc9b83f7993a7.png') center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+text-align:center;
+padding:20px;
+}
+
+.overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:700px;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+line-height:1.6;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 35px;
+background:#ff9800;
+color:white;
+border-radius:40px;
+text-decoration:none;
+font-size:20px;
+}
+
+.tools-section{
+padding:120px 5%;
+background:#0b0b0b;
+}
+
+.section-title{
+text-align:center;
+font-size:45px;
+margin-bottom:50px;
+}
+
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.tool-card{
+background:#161616;
+padding:20px;
+border-radius:20px;
+text-align:center;
+transition:0.4s;
+}
+
+.tool-card:hover{
+transform:translateY(-10px);
+}
+
+.tool-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.tool-card h3{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.tool-card p{
+color:#bbb;
+margin-bottom:15px;
+}
+
+.tool-card button{
+padding:12px 25px;
+background:#ff9800;
+border:none;
+color:white;
+border-radius:30px;
+cursor:pointer;
+}
+
+.pricing,
+.contact{
+padding:120px 5%;
+text-align:center;
+}
+
+.price-box{
+background:#161616;
+padding:40px;
+border-radius:20px;
+max-width:400px;
+margin:auto;
+}
+
+form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+form input,
+form textarea{
+padding:15px;
+background:#1b1b1b;
+border:none;
+color:white;
+border-radius:10px;
+}
+
+form button{
+padding:15px;
+background:#ff9800;
+border:none;
+color:white;
+border-radius:30px;
+font-size:18px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.menu{
+display:flex;
+gap:10px;
+font-size:14px;
+}
+
+.logo-text{
+font-size:24px;
+}
+
+}
